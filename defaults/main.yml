@@ -1,0 +1,9 @@
+---
+# defaults file for vector-role
+
+vector_version: "0.34.1"
+vector_config_dir: "/etc/vector"
+vector_data_dir: "/var/lib/vector"
+vector_clickhouse_url: "http://localhost:8123"
+vector_clickhouse_db: "logs"
+vector_clickhouse_table: "access_logs"

@@ -1,0 +1,17 @@
+data_dir: "{{ vector_data_dir }}"
+
+sources:
+  sample_logs:
+    type: demo_logs
+    format: syslog
+    interval: 1
+
+sinks:
+  clickhouse_out:
+    type: clickhouse
+    inputs:
+      - sample_logs
+    endpoint: "{{ vector_clickhouse_url }}"
+    database: "{{ vector_clickhouse_db }}"
+    table: "{{ vector_clickhouse_table }}"
+    skip_unknown_fields: true
