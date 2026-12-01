@@ -11,7 +11,16 @@ Ansible >= 2.16.3
 Role Variables
 --------------
 
-A description of the settable variables for this role should go here, including any variables that are in defaults/main.yml, vars/main.yml, and any variables that can/should be set via parameters to the role. Any variables that are read from other roles and/or the global scope (ie. hostvars, group vars, etc.) should be mentioned here as well.
+
+Переменная	| Значение по умолчанию	| Назначение |
+---
+| vector_version	| "0.34.1"	| Версия Vector, которая будет скачана и установлена (подставляется в vector_url).|
+|vector_config_dir	|"/etc/vector"	| Директория на сервере, куда Ansible положит конфигурационный файл Vector (например, vector.yaml или vector.toml из папки templates/).|
+|vector_data_dir	|"/var/lib/vector" |	Рабочая директория Vector для хранения буферов, чекпоинтов чтения логов и служебных файлов состояния.|
+|vector_clickhouse_url	|"http://localhost:8123"  | Адрес и HTTP-порт сервера ClickHouse, куда Vector будет отправлять собранные логи (подставляется в шаблон конфига в секцию sinks).|
+|vector_clickhouse_db	|"logs"	|Имя базы данных в ClickHouse для записи логов.|
+|vector_clickhouse_table	|"access_logs"	|Имя таблицы внутри этой базы данных, куда попадут события.|
+|vector_url|"https://timber.io{{ vector_version }}/vector_{{ vector_version }}-1_amd64.deb"|Составная ссылка|
 
 Dependencies
 ------------
